@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Je participe · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tete{background:var(--rouge);color:#fff;padding:40px 0 90px;position:relative;overflow:hidden}
+.tete:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:50px solid rgba(255,255,255,.07)}
+.tete h1{font-size:clamp(40px,7vw,72px);margin:12px 0 8px}
+.tete p{opacity:.92;font-size:17px;max-width:560px}
+.formcarte{background:#fff;border-radius:28px;box-shadow:var(--ombre);padding:30px;margin-top:-60px;position:relative;z-index:2;max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:860px){.formcarte{padding:22px 18px;border-radius:22px}}
+.etapes-f{display:flex;gap:8px;margin-bottom:24px}
+.etapes-f span{flex:1;height:6px;border-radius:9px;background:var(--sable)}
+.etapes-f span.ok{background:var(--rouge)}
+.depot{border:2px dashed #E2C7BC;border-radius:20px;background:var(--creme);min-height:230px;display:grid;place-items:center;text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:border .15s,background .15s}
+.depot:hover,.depot.survol{border-color:var(--rouge);background:#FFF0EA}
+.depot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.depot .vide svg{width:56px;height:56px;margin:0 auto 10px;display:block}
+.depot .vide b{font:700 17px var(--b)}
+.depot .vide small{display:block;color:var(--gris);margin-top:4px}
+.depot img.apercu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.depot .changer{position:absolute;bottom:12px;right:12px;background:rgba(28,19,20,.8);color:#fff;font:700 13px var(--b);padding:8px 14px;border-radius:999px;z-index:2}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:600px){.choix{grid-template-columns:1fr}}
+.choix label{border:1.5px solid var(--ligne);border-radius:16px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:center;font:600 15px var(--b);background:#fff;transition:border .15s,background .15s}
+.choix label:has(input:checked){border-color:var(--rouge);background:#FFF0EA}
+.choix input{accent-color:var(--rouge);width:18px;height:18px}
+.choix .em{font-size:24px}
+.cases label{display:flex;gap:12px;align-items:flex-start;font:500 14.5px var(--b);color:var(--encre);margin-bottom:12px;cursor:pointer}
+.cases input{accent-color:var(--rouge);width:20px;height:20px;flex:none;margin-top:1px}
+.info{background:var(--creme);border-radius:16px;padding:16px 18px;font-size:13.5px;color:var(--gris);margin:6px 0 22px}
+.info b{color:var(--encre)}
+.compteur{font:600 12px var(--b);color:var(--gris);text-align:right;margin-top:4px}
+.envoi{width:100%;font-size:18px;padding:18px}
+.envoi[disabled]{opacity:.6;pointer-events:none}
+.conseils{max-width:760px;margin:30px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.conseils div{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:18px;font-size:14px;color:var(--gris)}
+.conseils b{display:block;color:var(--encre);font:700 15px var(--b);margin:6px 0 4px}
+@media(max-width:860px){.conseils{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="tete"><div class="wrap">
+  <span class="tag">📸 Participation · 1 minute</span>
+  <h1>J'envoie ma déco.</h1>
+  <p>Une photo, votre prénom, votre commune et un numéro où vous joindre si vous gagnez. C'est tout.</p>
+</div></div>
+
+<div class="wrap" style="padding-bottom:70px">
+<form class="formcarte" id="f" method="post" enctype="multipart/form-data" action="https://submit.jotform.com/submit/263433363725559" novalidate accept-charset="utf-8">
+  <input type="hidden" name="formID" value="263433363725559">
+  <input type="hidden" name="simple_spc" value="263433363725559-263433363725559">
+  <input type="hidden" name="submitSource" value="site-campagne">
+  <input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div class="etapes-f" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+
+  <div class="bloc" id="b-photo">
+    <label class="f">1. La photo de votre déco</label>
+    <div class="depot" id="depot">
+      <input type="file" name="q6_legende[]" id="photo" accept="image/jpeg,image/png,image/webp,image/heic">
+      <div class="vide" id="vide"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#FFE1DA"/><path d="M18 22h5l2-3h6l2 3h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2z" fill="#F00808"/><circle cx="28" cy="30" r="5" fill="#FFE1DA"/></svg><b>Touchez pour choisir une photo</b><small>JPG, PNG ou HEIC · 10 Mo au plus</small></div>
+    </div>
+    <p class="err">Ajoutez une photo de votre décoration (10 Mo au plus).</p>
+  </div>
+
+  <div class="bloc" id="b-cat">
+    <label class="f">2. Votre catégorie</label>
+    <div class="choix">
+      <label><input type="radio" name="q9_categorie" value="Salon"><span class="em">🛋️</span>Salon</label>
+      <label><input type="radio" name="q9_categorie" value="Balcon ou jardin"><span class="em">🌿</span>Balcon ou jardin</label>
+      <label><input type="radio" name="q9_categorie" value="Petit budget (moins de 25 000 FCFA)"><span class="em">💡</span>Petit budget</label>
+    </div>
+    <p class="err">Choisissez une catégorie.</p>
+  </div>
+
+  <div class="duo">
+    <div class="bloc" id="b-prenom"><label class="f" for="prenom">3. Votre prénom</label><input class="champ" id="prenom" name="q3_prenom" autocomplete="given-name" maxlength="40" placeholder="Ex. : Aya"><p class="err">Indiquez votre prénom.</p></div>
+    <div class="bloc" id="b-commune"><label class="f" for="commune">4. Votre commune</label>
+      <select class="champ" id="commune" name="q4_commune"><option value="">Choisir…</option>
+        <option>Abobo</option><option>Adjamé</option><option>Anyama</option><option>Attécoubé</option><option>Bingerville</option><option>Cocody</option><option>Koumassi</option><option>Marcory</option><option>Plateau</option><option>Port-Bouët</option><option>Songon</option><option>Treichville</option><option>Yopougon</option><option value="Autre commune (hors Abidjan)">Autre ville de Côte d'Ivoire</option>
+      </select><p class="err">Choisissez votre commune.</p></div>
+  </div>
+
+  <div class="bloc" id="b-tel"><label class="f" for="tel">5. Votre téléphone</label><input class="champ" id="tel" name="q5_telephone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07 00 00 00 00"><p class="err">Numéro ivoirien à 10 chiffres (01, 05, 07, 25, 27…).</p></div>
+
+  <div class="bloc"><label class="f" for="phrase">Votre déco en une phrase <span style="font-weight:500;color:var(--gris)">(facultatif)</span></label><textarea class="champ" id="phrase" name="q10_phrase" rows="2" maxlength="140" placeholder="Ex. : guirlande faite avec des bouchons de bouteilles"></textarea><div class="compteur"><span id="nb">0</span> / 140</div></div>
+
+  <div class="info"><b>Vos données.</b> Prénom, commune, téléphone et photo servent uniquement à gérer le jeu et à contacter les gagnants. Ils sont conservés 3 mois après le jeu puis supprimés, et ne sont jamais vendus. Vous pouvez y accéder, les corriger ou les faire effacer à tout moment (loi n° 2013-450 du 19 juin 2013). <a href="reglement.html#donnees">En savoir plus</a></div>
+
+  <div class="cases">
+    <div class="bloc" id="b-ok" style="margin-bottom:4px"><label><input type="checkbox" id="ok" name="q8_consentement[]" value="J'accepte le règlement et le traitement de mes données (loi n° 2013-450)"><span>J'ai 18 ans ou plus, j'accepte le <a href="reglement.html" target="_blank">règlement</a> et le traitement de mes données pour ce jeu.</span></label><p class="err" style="margin:-6px 0 10px 32px">Cette case est obligatoire pour participer.</p></div>
+    <label><input type="checkbox" name="q7_publication[]" value="J'autorise la publication de ma photo dans la galerie du jeu" checked><span>J'autorise la publication de ma photo (sans mon nom de famille ni mon numéro) dans la galerie des votes.</span></label>
+  </div>
+
+  <button class="btn btn-r envoi" id="go" type="submit">Envoyer ma participation</button>
+  <p style="text-align:center;font-size:12.5px;color:var(--gris);margin-top:12px">Une participation par personne. Jeu gratuit, sans obligation d'achat.</p>
+</form>
+
+<div class="conseils">
+  <div>💡<b>Le soir, lumières allumées</b>Les guirlandes rendent mieux à la tombée de la nuit, sans flash.</div>
+  <div>📐<b>Prenez du recul</b>Montrez l'ensemble de la pièce ou du balcon, téléphone à l'horizontale.</div>
+  <div>🙈<b>Pas besoin de vous montrer</b>C'est la déco qui est jugée. Évitez les visages des enfants.</div>
+</div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+cadre('participer.html');
+const f=document.getElementById('f'), ph=document.getElementById('photo'), depot=document.getElementById('depot');
+const tel=document.getElementById('tel'), phrase=document.getElementById('phrase');
+phrase.addEventListener('input',()=>document.getElementById('nb').textContent=phrase.value.length);
+tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'');if(d.startsWith('225')&&d.length>10)d=d.slice(3);d=d.slice(0,10);tel.value=d.replace(/(\d{2})(?=\d)/g,'$1 ');prog();});
+['dragenter','dragover'].forEach(e=>depot.addEventListener(e,()=>depot.classList.add('survol')));
+['dragleave','drop'].forEach(e=>depot.addEventListener(e,()=>depot.classList.remove('survol')));
+ph.addEventListener('change',()=>{
+  const x=ph.files[0]; depot.querySelectorAll('img,.changer').forEach(n=>n.remove());
+  if(!x){document.getElementById('vide').style.display='';prog();return;}
+  const u=URL.createObjectURL(x); const i=new Image(); i.className='apercu'; i.src=u; i.alt='Aperçu de votre photo';
+  i.onerror=()=>{i.remove();document.getElementById('vide').innerHTML='<b>📷 '+x.name+'</b><small>Photo prête à l\'envoi</small>';};
+  depot.appendChild(i); const c=document.createElement('span');c.className='changer';c.textContent='Changer';depot.appendChild(c);
+  document.getElementById('vide').style.display='none'; document.getElementById('b-photo').classList.remove('invalide'); prog();
+});
+f.addEventListener('change',prog); f.addEventListener('input',prog);
+function val(){
+  const r={};
+  const x=ph.files[0]; r.photo=!!x && x.size<=10*1024*1024;
+  r.cat=!!f.querySelector('input[name=q9_categorie]:checked');
+  r.prenom=document.getElementById('prenom').value.trim().length>=2;
+  r.commune=!!document.getElementById('commune').value;
+  r.tel=/^(01|05|07|21|25|27)\d{8}$/.test(tel.value.replace(/\D/g,''));
+  r.ok=document.getElementById('ok').checked;
+  return r;
+}
+function prog(){const r=val();document.getElementById('p1').className=r.photo?'ok':'';document.getElementById('p2').className=(r.cat&&r.prenom&&r.commune)?'ok':'';document.getElementById('p3').className=(r.tel&&r.ok)?'ok':'';}
+f.addEventListener('submit',e=>{
+  const r=val(); let premier=null;
+  for(const k of ['photo','cat','prenom','commune','tel','ok']){const b=document.getElementById('b-'+k);b.classList.toggle('invalide',!r[k]);if(!r[k]&&!premier)premier=b;}
+  if(premier){e.preventDefault();premier.scrollIntoView({behavior:'smooth',block:'center'});toast('Il manque une information.');return;}
+  const go=document.getElementById('go'); go.disabled=true; go.textContent='Envoi de votre photo…';
+  const com=document.getElementById('commune').value;
+  sessionStorage.setItem('mmef-prenom',document.getElementById('prenom').value.trim());
+  sessionStorage.setItem('mmef-cat',f.querySelector('input[name=q9_categorie]:checked').value);
+  const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+  ['participations','c-'+slug(com)].forEach(k=>{try{fetch(`${MMEF.api}/hit/${MMEF.ns}/${k}`,{keepalive:true,cache:'no-store'})}catch(_){}});
+});
+</script>
+</body></html>

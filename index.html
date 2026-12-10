@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ma maison en fête · Jeu-concours Mr.Bricolage Côte d'Ivoire</title>
+<meta name="description" content="Décorez votre maison pour les fêtes, prenez une photo, participez : 3 bons d'achat et 10 rubans lumineux à gagner, du 7 au 20 décembre 2026.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Ma maison en fête · Mr.Bricolage Côte d'Ivoire"><meta property="og:image" content="img/kit/post-annonce.png">
+<meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero{position:relative;background:var(--rouge);color:#fff;overflow:hidden;padding:56px 0 64px}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) right center/cover no-repeat;opacity:.95}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rouge) 0%,rgba(240,8,8,.92) 42%,rgba(240,8,8,.15) 80%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(56px,10vw,128px);font-weight:800;line-height:.88;margin:18px 0 18px;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;display:block;color:var(--or)}
+.hero p.s{font-size:clamp(17px,2.2vw,21px);max-width:520px;opacity:.95}
+.dates{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--rouge-f);font:800 15px var(--b);padding:9px 16px;border-radius:999px;margin-top:22px}
+.rebours{display:flex;gap:10px;margin:26px 0 28px}
+.rebours div{background:rgba(0,0,0,.22);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:18px;min-width:78px;padding:12px 10px;text-align:center}
+.rebours b{display:block;font:800 40px var(--t);line-height:1}
+.rebours small{font:600 11px var(--b);text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.rebours .fini{font:700 18px var(--b);padding:16px 20px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .hash{margin-top:26px;font:700 15px var(--b);opacity:.9}
+@media(max-width:860px){.hero{padding:40px 0 48px}.hero:before{background-position:70% center;opacity:.55}.hero:after{background:linear-gradient(180deg,rgba(240,8,8,.75),var(--rouge) 75%)}.rebours div{min-width:0;flex:1;padding:10px 4px}.rebours b{font-size:32px}.hero .actions .btn{flex:1}}
+.etape{padding:28px;position:relative}
+.etape .num{position:absolute;top:22px;right:24px;font:800 64px var(--t);color:var(--sable);line-height:1}
+.etape svg.ill{width:96px;height:96px;margin-bottom:18px}
+.etape h3{font-size:26px;margin-bottom:8px}
+.etape p{color:var(--gris)}
+.cat{position:relative;border-radius:var(--r);overflow:hidden;min-height:340px;color:#fff;display:flex;align-items:flex-end;text-decoration:none}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.05)}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(28,19,20,.88))}
+.cat div{position:relative;z-index:2;padding:24px}
+.cat h3{font-size:30px}.cat p{opacity:.9;font-size:15px;margin-top:4px}
+.ex{position:absolute;top:14px;left:14px;z-index:3;background:rgba(28,19,20,.7);color:#fff;font:700 11px var(--b);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.lots{background:var(--encre);color:#fff}
+.lots .lead{color:#CBB9B2}
+.bon{position:relative;border-radius:24px;padding:26px 24px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(135deg,#FF2A1F,var(--rouge) 45%,var(--rouge-n));box-shadow:var(--ombre)}
+.bon:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(255,255,255,.08)}
+.bon:after{content:"";position:absolute;left:0;right:0;top:62%;border-top:2px dashed rgba(255,255,255,.35)}
+.bon .rang{font:800 13px var(--b);text-transform:uppercase;letter-spacing:.12em;color:var(--or)}
+.bon h3{font-size:22px;margin-top:6px}
+.bon .mt{font:800 46px var(--t);line-height:1;letter-spacing:-.03em}
+.bon .mt small{font-size:18px;font-weight:700}
+.bon img{height:20px;width:auto;opacity:.95}
+.bon .pied-bon{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.bon.or{background:linear-gradient(135deg,#FFD66B,#F5B21B 55%,#C98400);color:#3B2200}
+.bon.or .rang{color:var(--rouge-f)}
+.bon.vert{background:linear-gradient(135deg,#5DBB3A,var(--vert) 50%,var(--vert-f))}
+.bon.vert .rang{color:#fff}
+.rubans{margin-top:20px;display:flex;align-items:center;gap:18px;background:#2A1E1F;border-radius:20px;padding:16px 20px}
+.rubans img{width:72px;height:72px;border-radius:14px;object-fit:cover;background:#fff}
+.lots .alerte{margin-top:10px}
+.top3{display:grid;gap:12px}
+.ligne-top{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:10px 14px 10px 10px}
+.ligne-top img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ligne-top .rg{font:800 26px var(--t);color:var(--rouge);width:30px;text-align:center}
+.ligne-top .v{margin-left:auto;font:800 20px var(--t)}
+.quizband{background:linear-gradient(120deg,var(--vert-f),var(--vert));color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.quizband .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quizband .prods div{background:#fff;border-radius:16px;padding:10px;color:var(--encre);font:700 13px var(--b);text-align:center}
+.quizband .prods img{aspect-ratio:1;object-fit:contain;width:100%;margin-bottom:6px}
+@media(max-width:860px){.quizband{grid-template-columns:1fr;padding:28px}}
+.hashband{text-align:center}
+.hashband .big{font:800 clamp(34px,7vw,84px) var(--t);color:var(--rouge);letter-spacing:-.03em;word-break:break-word}
+.reseaux-c{display:flex;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.reseaux-c a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 15px var(--b);padding:12px 18px;border-radius:999px;background:#fff;border:1px solid var(--ligne)}
+.reseaux-c svg{width:22px;height:22px}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+.faq summary{font:700 17px var(--b);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--rouge);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin-top:10px;color:var(--gris)}
+</style>
+</head><body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">🎄 Jeu-concours photo · Décembre 2026</span>
+    <h1>Ma maison<em>en fête</em></h1>
+    <p class="s">Salon, balcon ou table du réveillon : montrez-nous votre déco de fête et gagnez de quoi faire encore mieux l'an prochain.</p>
+    <div class="dates">📅 Du lundi 7 au dimanche 20 décembre, 23 h 59</div>
+    <div class="rebours" id="rebours" aria-label="Temps restant avant la clôture">
+      <div><b data-u="j">00</b><small>jours</small></div><div><b data-u="h">00</b><small>heures</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>sec</small></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-b" href="participer.html">📸 Je participe</a>
+      <a class="btn btn-o" href="galerie.html">❤️ Je vote</a>
+    </div>
+    <p class="hash">#MaMaisonEnFeteCI · gratuit, sans obligation d'achat</p>
+  </div>
+</section>
+
+<section id="etapes">
+  <div class="wrap">
+    <p class="sur reveal">Comment participer</p>
+    <h2 class="h2 reveal">Trois étapes, cinq minutes.</h2>
+    <div class="grid c3" style="margin-top:30px">
+      <div class="carte etape reveal"><span class="num">1</span>
+        <svg class="ill" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#FFE9E4"/><path d="M18 36c10 9 50 9 60 0" stroke="#1C1314" stroke-width="2.5" fill="none"/><g><circle cx="26" cy="41" r="5" fill="#F00808"/><circle cx="38" cy="45" r="5" fill="#FFC94A"/><circle cx="50" cy="46" r="5" fill="#429B26"/><circle cx="62" cy="44" r="5" fill="#F00808"/><circle cx="72" cy="40" r="5" fill="#FFC94A"/></g><path d="M48 52l14 22H34z" fill="#429B26"/><path d="M48 60l11 18H37z" fill="#2C6E18"/><rect x="45" y="78" width="6" height="6" fill="#7A0207"/><path d="M48 46l2 4 4.5.6-3.3 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.3-3 4.5-.6z" fill="#FFC94A"/></svg>
+        <h3>Décorez</h3><p>Votre salon, votre balcon, votre jardin ou la table du réveillon. Fait main, récup ou acheté : tout compte.</p></div>
+      <div class="carte etape reveal"><span class="num">2</span>
+        <svg class="ill" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#FFE9E4"/><rect x="18" y="32" width="60" height="40" rx="9" fill="#1C1314"/><rect x="36" y="25" width="24" height="10" rx="4" fill="#1C1314"/><circle cx="48" cy="52" r="14" fill="#F00808"/><circle cx="48" cy="52" r="8" fill="#FFE9E4"/><circle cx="48" cy="52" r="4" fill="#1C1314"/><circle cx="69" cy="40" r="3" fill="#FFC94A"/><path d="M76 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC94A"/></svg>
+        <h3>Photographiez</h3><p>Une belle photo, de jour ou le soir avec les lumières allumées. Pas besoin de vous montrer : c'est la déco qui joue.</p></div>
+      <div class="carte etape reveal"><span class="num">3</span>
+        <svg class="ill" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#FFE9E4"/><rect x="30" y="16" width="36" height="64" rx="8" fill="#1C1314"/><rect x="34" y="24" width="28" height="44" rx="3" fill="#fff"/><path d="M48 58s-10-6-10-12a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 12-10 12z" fill="#F00808"/><circle cx="48" cy="74" r="2.5" fill="#fff"/><circle cx="74" cy="30" r="9" fill="#429B26"/><path d="M70 30l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3>Publiez</h3><p>Envoyez-la ici en une minute, ou publiez-la sur Instagram, Facebook ou TikTok avec <b>#MaMaisonEnFeteCI</b>.</p></div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="reveal"><a class="btn btn-r" href="participer.html">Envoyer ma photo</a><a class="btn btn-o" style="color:var(--encre)" href="reglement.html">Lire le règlement</a></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="sur reveal">Trois catégories</p>
+    <h2 class="h2 reveal">Chacun sa fête, chacun sa chance.</h2>
+    <div class="grid c3" style="margin-top:28px">
+      <a class="cat reveal" href="galerie.html#salon"><span class="ex">Exemple</span><img src="img/ex/e01.jpg" alt="Salon décoré pour les fêtes, exemple" loading="lazy"><div><h3>Salon</h3><p>Sapin, coussins, lumières : la pièce où l'on reçoit.</p></div></a>
+      <a class="cat reveal" href="galerie.html#balcon"><span class="ex">Exemple</span><img src="img/ex/e07.jpg" alt="Balcon illuminé, exemple" loading="lazy"><div><h3>Balcon ou jardin</h3><p>Guirlandes guinguette, plantes et terrasse éclairée.</p></div></a>
+      <a class="cat reveal" href="galerie.html#budget"><span class="ex">Exemple</span><img src="img/ex/e11.jpg" alt="Décoration petit budget, exemple" loading="lazy"><div><h3>Petit budget</h3><p>Une déco qui a coûté moins de 25 000 FCFA. Malin, c'est beau aussi.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="lots" id="lots">
+  <div class="wrap">
+    <p class="sur" style="color:var(--or)">Les lots</p>
+    <h2 class="h2">525 000 FCFA de bons d'achat<br>et 10 rubans lumineux.</h2>
+    <p class="lead">Les bons sont valables au magasin Mr.Bricolage de la Riviera 3. Le jury choisit deux gagnants, le public élit le troisième.</p>
+    <div class="grid c3" style="margin-top:30px">
+      <div class="bon or reveal"><div><div class="rang">Grand prix du jury</div><h3>Toutes catégories</h3></div><div class="mt">300 000 <small>FCFA</small></div><div class="pied-bon"><span style="font:700 13px var(--b)">Bon d'achat</span><img src="img/logo.png" alt="" style="filter:none"></div></div>
+      <div class="bon reveal"><div><div class="rang">Prix du public</div><h3>La photo la plus votée</h3></div><div class="mt">150 000 <small>FCFA</small></div><div class="pied-bon"><span style="font:700 13px var(--b)">Bon d'achat</span><img src="img/logo-blanc.png" alt=""></div></div>
+      <div class="bon vert reveal"><div><div class="rang">Prix petit budget</div><h3>Moins de 25 000 FCFA de déco</h3></div><div class="mt">75 000 <small>FCFA</small></div><div class="pied-bon"><span style="font:700 13px var(--b)">Bon d'achat</span><img src="img/logo-blanc.png" alt=""></div></div>
+    </div>
+    <div class="rubans reveal"><img src="img/prod/ruban.jpg" alt="Ruban lumineux STRIPE 5 m"><div><b style="font:800 20px var(--t)">+ 10 rubans lumineux de 5 m</b><br><span style="color:#CBB9B2">Pour les 10 participations suivantes du classement du jury (prix public relevé : 15 700 FCFA l'unité).</span></div></div>
+    <span class="alerte">⚠ Montants des bons à valider par l'enseigne</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid c2" style="align-items:center;gap:40px">
+    <div>
+      <p class="sur reveal">Le public vote</p>
+      <h2 class="h2 reveal">Le classement bouge en direct.</h2>
+      <p class="lead reveal">Chaque visiteur a une voix. La participation la plus votée au 20 décembre remporte le Prix du public. Votez pour votre préférée et partagez-la sur WhatsApp pour la faire monter.</p>
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap" class="reveal"><a class="btn btn-r" href="galerie.html">Voir la galerie et voter</a></div>
+    </div>
+    <div class="reveal">
+      <p class="direct" style="margin-bottom:12px"><i></i> Classement en direct</p>
+      <div class="top3" id="top3"></div>
+      <p style="font-size:12.5px;color:var(--gris);margin-top:10px">Participations d'exemple tant que la modération n'a pas validé les vraies photos.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="quizband reveal">
+      <div>
+        <span class="tag">Mini-jeu · 30 secondes</span>
+        <h2 class="h2" style="margin-top:14px">Trouve ta déco.</h2>
+        <p style="font-size:18px;opacity:.95">Quatre questions sur votre fête, et on vous propose les produits qui vont avec, aux prix du magasin.</p>
+        <a class="btn btn-b" style="margin-top:20px;color:var(--vert-f)" href="quiz.html">Je fais le quiz</a>
+      </div>
+      <div class="prods"><div><img src="img/prod/ruban.jpg" alt="">Ruban lumineux</div><div><img src="img/prod/pot-rouge.jpg" alt="">Pot Toscane</div><div><img src="img/prod/applique.jpg" alt="">Applique Carlo</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hashband" style="padding-top:20px">
+  <div class="wrap">
+    <p class="sur">Sur les réseaux aussi</p>
+    <div class="big">#MaMaisonEnFeteCI</div>
+    <p class="lead" style="margin:10px auto 0">Publiez en public, ajoutez le hashtag et identifiez la page Mr.Bricolage Côte d'Ivoire : votre photo compte comme une participation.</p>
+    <div class="reseaux-c">
+      <a href="https://www.instagram.com/mr.bricolagecotedivoire" target="_blank" rel="noopener"><span style="color:#E4405F" id="i-ig"></span>Instagram</a>
+      <a href="https://www.facebook.com/MrBricolageCotedIvoire" target="_blank" rel="noopener"><span style="color:#0866FF" id="i-fb"></span>Facebook</a>
+      <a href="https://www.tiktok.com/@mrbricolageci" target="_blank" rel="noopener"><span style="color:#000" id="i-tt"></span>TikTok</a>
+      <a href="#" onclick="partagerWhatsApp(MSG_WA);return false"><span style="color:#25D366" id="i-wa"></span>Partager sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:20px">
+  <div class="wrap" style="max-width:820px">
+    <p class="sur">Questions fréquentes</p>
+    <h2 class="h2">Avant de vous lancer.</h2>
+    <details><summary>Faut-il acheter chez Mr.Bricolage pour participer ?</summary><p>Non. Le jeu est gratuit et sans obligation d'achat. Le jury ne tient pas compte de l'origine des objets.</p></details>
+    <details><summary>Combien de photos puis-je envoyer ?</summary><p>Une participation par personne (même nom, même numéro de téléphone). Choisissez votre plus belle photo.</p></details>
+    <details><summary>Mon visage doit-il apparaître ?</summary><p>Non, et c'est même conseillé : c'est la décoration qui est jugée. Si des personnes apparaissent, vous devez avoir leur accord.</p></details>
+    <details><summary>Comment sont choisis les gagnants ?</summary><p>Un jury de trois personnes note la créativité, l'harmonie et la part de fait main. Le Prix du public revient à la photo la plus votée dans la galerie, après vérification. Détails dans le règlement.</p></details>
+    <details><summary>Quand saurai-je si j'ai gagné ?</summary><p>Les gagnants sont contactés par téléphone et annoncés le mercredi 23 décembre 2026. Les lots sont remis en magasin avant le 31 décembre.</p></details>
+  </div>
+</section>
+
+<script src="assets/app.js"></script>
+<script>
+cadre('index.html');
+rebours(document.getElementById('rebours'));
+document.getElementById('i-ig').innerHTML=ICO.instagram;document.getElementById('i-fb').innerHTML=ICO.facebook;document.getElementById('i-tt').innerHTML=ICO.tiktok;document.getElementById('i-wa').innerHTML=ICO.whatsapp;
+document.querySelectorAll('.reseaux-c svg').forEach(s=>s.style.fill='currentColor');
+(async()=>{
+  const v=await Compteur.plusieurs(EXEMPLES.map(e=>'v-'+e.id));
+  const l=EXEMPLES.map(e=>({...e,n:(e.base||0)+(v['v-'+e.id]||0)})).sort((a,b)=>b.n-a.n||a.id.localeCompare(b.id)).slice(0,3);
+  document.getElementById('top3').innerHTML=l.map((e,i)=>`<a class="ligne-top" href="galerie.html#${e.id}" style="text-decoration:none"><span class="rg">${i+1}</span><img src="img/ex/${e.id}.jpg" alt=""><div><b>${e.prenom}</b> · ${e.commune}<br><small style="color:var(--gris)">${MMEF.cats[e.cat]} · exemple</small></div><span class="v">${e.n} ❤️</span></a>`).join('');
+})();
+</script>
+</body></html>

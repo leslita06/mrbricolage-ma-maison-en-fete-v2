@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Participation reçue · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ok{min-height:72vh;background:radial-gradient(circle at 50% 0,#FF3B2F,var(--rouge) 45%,var(--rouge-n));color:#fff;text-align:center;padding:60px 0 80px;position:relative;overflow:hidden}
+.ok .wrap{position:relative;z-index:2;max-width:680px}
+.coche{width:110px;height:110px;margin:0 auto 22px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.coche svg{width:56px;height:56px}
+.coche path{stroke-dasharray:60;stroke-dashoffset:60;animation:trait .5s .4s forwards}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes trait{to{stroke-dashoffset:0}}
+.ok h1{font-size:clamp(40px,7vw,68px)}
+.ok p.s{font-size:18px;opacity:.95;margin:14px auto 0;max-width:520px}
+.suite{background:#fff;color:var(--encre);border-radius:24px;padding:24px;margin:34px auto 0;text-align:left;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.suite li{list-style:none;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.suite li:last-child{border:0}
+.suite .d{flex:none;width:58px;font:800 14px var(--b);color:var(--rouge)}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe linear forwards;z-index:1}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head><body>
+<section class="ok">
+  <div class="wrap">
+    <div class="coche"><svg viewBox="0 0 56 56"><path d="M14 29l9 9 19-20" stroke="#429B26" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 id="titre">Bien reçu !</h1>
+    <p class="s">Votre déco est entre de bonnes mains. Notre équipe la vérifie, puis elle apparaît dans la galerie des votes sous 24 heures.</p>
+    <ul class="suite">
+      <li><span class="d">24 h</span><span><b>Votre photo entre dans la galerie</b><br><small style="color:var(--gris)">Après vérification : la déco, pas de données personnelles visibles.</small></span></li>
+      <li><span class="d">20/12</span><span><b>Clôture des votes à 23 h 59</b><br><small style="color:var(--gris)">Faites voter vos proches : le plus voté gagne le Prix du public.</small></span></li>
+      <li><span class="d">23/12</span><span><b>Annonce des gagnants</b><br><small style="color:var(--gris)">Nous appelons les gagnants au numéro donné. Remise en magasin avant le 31.</small></span></li>
+    </ul>
+    <div class="acts">
+      <a class="btn btn-wa" href="#" id="wa"><span id="icw"></span>Faire voter mes proches</a>
+      <a class="btn btn-b" href="quiz.html">Trouve ta déco</a>
+      <a class="btn btn-o" href="galerie.html">Voir la galerie</a>
+    </div>
+  </div>
+</section>
+<script src="assets/app.js"></script>
+<script>
+cadre('');
+const p=sessionStorage.getItem('mmef-prenom'); if(p) document.getElementById('titre').textContent='Bien reçu, '+p+' !';
+document.getElementById('icw').innerHTML=ICO.whatsapp;
+document.getElementById('wa').onclick=e=>{e.preventDefault();partagerWhatsApp(`🎄 J'ai participé au jeu « Ma maison en fête » de Mr.Bricolage Côte d'Ivoire !
+Dès que ma déco est dans la galerie, viens voter pour moi 🙏 (et tente ta chance toi aussi, c'est gratuit).
+👉 ${MMEF.site}galerie.html
+${MMEF.hashtag}`,'partage-whatsapp');};
+const cs=['#FFC94A','#fff','#429B26','#FFD9D6'];
+for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=cs[i%4];c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';document.querySelector('.ok').appendChild(c);}
+</script>
+</body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trouve ta déco · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#429B26">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:linear-gradient(180deg,#F1F8EC 0,var(--creme) 420px)}
+.zone{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.prog .b{flex:1;height:8px;border-radius:9px;background:#DCEBD3;overflow:hidden}
+.prog .b i{display:block;height:100%;width:0;background:var(--vert);border-radius:9px;transition:width .4s}
+.prog span{font:700 14px var(--b);color:var(--vert-f);white-space:nowrap}
+.q h1{font-size:clamp(30px,5.5vw,48px);margin:6px 0 22px}
+.reps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.reps{grid-template-columns:1fr}}
+.rep{display:flex;align-items:center;gap:14px;text-align:left;font:700 17px var(--b);padding:18px;border-radius:20px;background:#fff;border:2px solid var(--ligne);cursor:pointer;color:var(--encre);transition:transform .12s,border .12s,background .12s}
+.rep:hover{border-color:var(--vert);transform:translateY(-2px)}
+.rep.choisi{border-color:var(--vert);background:#F1F8EC}
+.rep .em{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:var(--creme);border-radius:14px;flex:none}
+.rep small{display:block;font:500 13.5px var(--b);color:var(--gris);margin-top:2px}
+.anim{animation:entre .35s ease both}
+@keyframes entre{from{opacity:0;transform:translateX(30px)}}
+.res-tete{background:linear-gradient(135deg,var(--vert),var(--vert-f));color:#fff;border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.res-tete:after{content:"";position:absolute;right:-50px;bottom:-50px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(255,255,255,.1)}
+.res-tete .em{font-size:54px}
+.res-tete h1{font-size:clamp(34px,6vw,54px);margin:8px 0}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:700px){.prods{grid-template-columns:1fr}}
+.prod{background:#fff;border:1px solid var(--ligne);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.prod img{aspect-ratio:1;object-fit:contain;background:#fff;padding:12px}
+@media(max-width:700px){.prod{flex-direction:row;align-items:center}.prod img{width:110px;flex:none}}
+.prod div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod b{font:700 15px var(--b);line-height:1.3}
+.prod .px{font:800 22px var(--t);color:var(--rouge)}
+.prod .px s{font:500 13px var(--b);color:var(--gris);margin-left:6px}
+.prod .voir{font:700 13px var(--b);color:var(--vert-f)}
+.astuce{background:#fff;border-left:5px solid var(--or);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:15px}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--encre);color:#fff;border-radius:16px;padding:14px 18px;margin-top:14px;font:700 15px var(--b)}
+.total b{font:800 22px var(--t);color:var(--or)}
+</style>
+</head><body>
+<div class="zone" id="zone"></div>
+<script src="assets/app.js"></script>
+<script>
+cadre('quiz.html');
+const P={
+ applique:{nom:'Applique CARLO LED 15 W',px:49200,av:93000,u:'https://mr-bricolage.ci/product/applique-carlo-1xled-15w-d-35x4-8x8-cm-93446'},
+ corbie:{nom:'Plafonnier CORBIE 27 W',px:117800,av:232000,u:'https://mr-bricolage.ci/product/plafonnier-corbie-ip20-1xsmd-27w-91595'},
+ liska:{nom:'Plafonnier Liska bois foncé',px:93500,u:'https://mr-bricolage.ci/product/plafonnier-liska-e27-max3x20w-450mm-metal-bois-fonce-230v-92814'},
+ ruban:{nom:'Ruban lumineux STRIPE 5 m',px:15700,av:28500,u:'https://mr-bricolage.ci/product/ruban-lumineux-stripe-5m-24w-3000k-91688'},
+ 'pot-anthracite':{nom:'Pot Toscane XXL anthracite',px:44625,av:59500,u:'https://mr-bricolage.ci/product/pot-toscane-carre-xxl-anthracite-95812'},
+ jardiniere:{nom:'Jardinière Cancun 55 cm',px:9900,u:'https://mr-bricolage.ci/product/jardiniere-cancun-55cm-anthracite-95301'},
+ 'pot-rouge':{nom:'Pot Toscane XXL rouge rubis',px:49500,u:'https://mr-bricolage.ci/product/pot-toscane-xxl-carre-rouge-rubis-95577'},
+ tuyau:{nom:'Tuyau d\'arrosage 25 m',px:27000,u:'https://mr-bricolage.ci/product/tuyau-d-arrosage-fitt-lily-15mm-25m-95392'},
+ arroseur:{nom:'Arroseur canon sur pique',px:6850,u:'https://mr-bricolage.ci/product/arroseur-type-canon-en-plastique-sur-pique-inventiv-94394'},
+ perceuse:{nom:'Perceuse visseuse 18 V INVENTIV',px:110000,u:'https://mr-bricolage.ci/product/perceuse-visseuse-sans-fil-18v-2ah-inventiv-81861'},
+ store:{nom:'Store enrouleur occultant blanc',px:14200,av:22000,u:'https://mr-bricolage.ci/product/store-enrouleur-occultant-blanc-f-a-p-65x190-62cm-93965'},
+ etageres:{nom:'Lot de 2 étagères chêne cendré',px:21600,av:30000,u:'https://mr-bricolage.ci/product/lot-de-2-etageres-l-400-chene-cendre-optimum-94952'}
+};
+const PROFILS={
+ lumiere:{em:'✨',nom:'Reine ou roi de la lumière',txt:'Chez vous, la fête commence quand on éteint le plafonnier. Misez sur des lumières chaudes à plusieurs hauteurs.',prods:['ruban','applique','liska'],astuce:'Collez le ruban lumineux derrière la télé ou sous une étagère : la lumière indirecte fait tout de suite « soirée ».'},
+ jardin:{em:'🌿',nom:'Balcon en fête',txt:'Vous recevez dehors. Des plantes bien en place, une lumière douce, et le balcon devient la pièce la plus belle de la maison.',prods:['pot-rouge','jardiniere','ruban'],astuce:'Un grand pot rouge à l\'entrée du balcon donne la couleur de Noël toute l\'année, sans un seul sapin.'},
+ malin:{em:'💡',nom:'Le petit budget malin',txt:'Vous visez la catégorie Petit budget : un vrai effet pour moins de 25 000 FCFA. Le jury adore le fait main.',prods:['ruban','jardiniere'],astuce:'Pour rester sous 25 000 FCFA, le ruban lumineux (15 700 FCFA) suffit : gardez le reste pour le fait main, branches peintes, boules en papier, chutes de pagne. La jardinière vient en plus si vous voulez une touche verte.'},
+ bricoleur:{em:'🔨',nom:'Bricoleuse, bricoleur dans l\'âme',txt:'Vous préférez fabriquer. Le critère « fait main » du jury est pour vous : étagère de fête, cadre lumineux, couronne.',prods:['perceuse','etageres','ruban'],astuce:'Fixez deux étagères en escalier et posez-y bougies et petits objets : c\'est votre « sapin » à vous, tout en bois.'},
+ salon:{em:'🛋️',nom:'Salon chic et cosy',txt:'Vous aimez quand tout va ensemble. Un beau luminaire, une plante imposante, et la déco de fête vient compléter.',prods:['corbie','pot-anthracite','etageres'],astuce:'Accordez vos coussins de fête à une seule couleur forte (rouge ou or) : l\'harmonie compte pour un tiers de la note du jury.'}
+};
+const Q=[
+ {t:'Où se passe la fête chez vous ?',r:[['🛋️','Au salon','La pièce où l\'on reçoit',{salon:2,lumiere:1}],['🌿','Sur le balcon','Ou dans la cour, le jardin',{jardin:3}],['🍽️','Autour de la table','Le réveillon avant tout',{lumiere:2,malin:1}],['🏠','Partout','De la porte d\'entrée au salon',{bricoleur:1,salon:1,lumiere:1}]]},
+ {t:'Votre ambiance idéale ?',r:[['🕯️','Lumière chaude','Tamisée, cocooning',{lumiere:3}],['❤️','Rouge et or','Noël, le vrai',{salon:1,jardin:1,malin:1}],['🌱','Nature','Plantes, bois, verdure',{jardin:2,bricoleur:1}],['💃','Ambiance maquis','Ça doit briller et danser',{lumiere:2,malin:1}]]},
+ {t:'Votre budget déco cette année ?',r:[['🪙','Moins de 25 000 FCFA','Petit budget, grandes idées',{malin:4}],['💵','25 000 à 75 000 FCFA','Raisonnable',{jardin:1,lumiere:1,bricoleur:1}],['💎','Plus de 75 000 FCFA','On se fait plaisir',{salon:3}],['🤷','Je ne sais pas encore','On verra au magasin',{lumiere:1,salon:1}]]},
+ {t:'Et vous, vous êtes plutôt…',r:[['🔨','Je fabrique moi-même','Perceuse, colle, récup',{bricoleur:4}],['🛍️','J\'achète prêt à poser','Simple et rapide',{salon:2,lumiere:1}],['🤝','Un peu des deux','J\'achète et j\'adapte',{malin:1,jardin:1,lumiere:1}],['👀','Je copie les idées','Instagram, TikTok…',{lumiere:1,malin:1,salon:1}]]}
+];
+let i=0, sc={}, z=document.getElementById('zone');
+function rendre(){
+  if(i>=Q.length) return resultat();
+  const q=Q[i];
+  z.innerHTML=`<div class="prog"><div class="b"><i style="width:${i/Q.length*100}%"></i></div><span>Question ${i+1} / ${Q.length}</span></div>
+  <div class="q anim"><span class="tag tag-c">Mini-jeu · Trouve ta déco</span><h1>${q.t}</h1>
+  <div class="reps">${q.r.map((r,k)=>`<button class="rep" onclick="choisir(${k},this)"><span class="em">${r[0]}</span><span>${r[1]}<small>${r[2]}</small></span></button>`).join('')}</div>
+  ${i>0?'<button class="btn" style="margin-top:20px;background:none;color:var(--gris);padding-left:0" onclick="retour()">← Question précédente</button>':''}</div>`;
+  setTimeout(()=>z.querySelector('.b i').style.width=((i)/Q.length*100)+'%',30);
+}
+let hist=[];
+function choisir(k,b){b.classList.add('choisi');const p=Q[i].r[k][3];hist.push(p);for(const x in p)sc[x]=(sc[x]||0)+p[x];i++;setTimeout(rendre,230);}
+function retour(){const p=hist.pop();for(const x in p)sc[x]-=p[x];i--;rendre();}
+function resultat(){
+  const best=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0]; const pr=PROFILS[best];
+  Compteur.plus('quiz-'+best); Compteur.plus('quiz-total');
+  const tot=pr.prods.reduce((s,k)=>s+P[k].px,0);
+  z.innerHTML=`<div class="prog"><div class="b"><i style="width:100%"></i></div><span>Résultat</span></div>
+  <div class="anim"><div class="res-tete"><div class="em">${pr.em}</div><p style="font:700 13px var(--b);text-transform:uppercase;letter-spacing:.1em;opacity:.85">Votre profil déco</p><h1>${pr.nom}</h1><p style="font-size:17px;opacity:.95;max-width:560px">${pr.txt}</p></div>
+  <h2 style="font-size:28px;margin:30px 0 4px">Votre sélection au magasin</h2><p style="color:var(--gris);font-size:14px">Prix relevés sur mr-bricolage.ci le 10 décembre 2026, susceptibles d'évoluer.</p>
+  <div class="prods">${pr.prods.map(k=>{const p=P[k];return `<a class="prod" href="${p.u}" target="_blank" rel="noopener"><img src="img/prod/${k}.jpg" alt="${p.nom}"><div><b>${p.nom}</b><span class="px">${fcfa(p.px)}${p.av?`<s>${fcfa(p.av)}</s>`:''}</span><span class="voir">Voir le produit →</span></div></a>`}).join('')}</div>
+  <div class="total"><span>${pr.prods.length===2?'Les deux ensemble':'Les trois ensemble'}</span><b>${fcfa(tot)}</b></div>
+  <div class="astuce">💡 <b>L'astuce du magasin.</b> ${pr.astuce}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-r" href="participer.html">Je décore et je participe</a><a class="btn btn-wa" href="#" onclick="partagerWhatsApp('${pr.em} Mon profil déco Mr.Bricolage : « ${pr.nom.replace(/'/g,"’")} » ! Et toi ? Fais le quiz en 30 secondes : '+MMEF.site+'quiz.html '+MMEF.hashtag,'partage-quiz');return false">${ICO.whatsapp}Défier mes amis</a><button class="btn btn-o" onclick="i=0;sc={};hist=[];rendre()">Recommencer</button></div></div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+rendre();
+</script>
+</body></html>

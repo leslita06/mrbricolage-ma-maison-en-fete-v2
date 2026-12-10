@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kit de campagne · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tete{padding:44px 0 10px}.tete h1{font-size:clamp(38px,6vw,64px);margin:10px 0}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 10px}
+@media(max-width:860px){.cal{grid-template-columns:1fr 1fr}}
+.cal div{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:14px}
+.cal b{display:block;font:800 22px var(--t);color:var(--rouge)}
+.cal span{font-size:13.5px;color:var(--gris)}
+.piece{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:30px;background:#fff;border:1px solid var(--ligne);border-radius:26px;padding:24px;margin-bottom:20px;align-items:start}
+@media(max-width:860px){.piece{grid-template-columns:minmax(0,1fr)}}
+.piece>div{min-width:0}
+.piece .vis{border-radius:18px;overflow:hidden;background:var(--sable)}
+.piece .vis img,.piece .vis video{width:100%;display:block}
+.piece .vis.v{max-width:300px;margin:0 auto}
+.piece h2{font-size:30px;margin:6px 0 6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.meta span{font:700 12.5px var(--b);background:var(--sable);color:var(--rouge-f);padding:5px 10px;border-radius:99px}
+.leg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--creme);border-radius:14px;padding:16px;font-size:14.5px;border:1px dashed #E2C7BC}
+.bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bts .btn{padding:11px 18px;font-size:14px}
+.wa{background:#E7FFDB;border-radius:18px;padding:18px;max-width:480px;font-size:15px;position:relative;box-shadow:0 2px 0 #0001;white-space:pre-wrap;overflow-wrap:anywhere}
+.wa:after{content:"";position:absolute;left:-8px;top:0;border:10px solid transparent;border-top-color:#E7FFDB}
+.wa-fond{background:#EFE7DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%23d9cfc4'/%3E%3C/svg%3E");border-radius:18px;padding:22px}
+</style>
+</head><body>
+<div class="wrap tete">
+  <span class="tag tag-c">Espace enseigne</span>
+  <h1>Kit de campagne</h1>
+  <p class="lead">Tout ce qu'il faut pour animer le jeu sur Instagram, Facebook, TikTok et WhatsApp : visuels prêts, textes à copier et calendrier de diffusion.</p>
+  <span class="alerte" style="margin-top:12px">Rien n'est publié : chaque pièce attend le feu vert de l'enseigne</span>
+  <div class="cal">
+    <div><b>7 déc.</b><span>Post d'annonce, story d'annonce, vidéo 15 s, message WhatsApp</span></div>
+    <div><b>10 déc.</b><span>Story « la galerie est ouverte », relance du quiz</span></div>
+    <div><b>14 déc.</b><span>Carrousel des 5 plus belles participations</span></div>
+    <div><b>17 déc.</b><span>Story rappel J-3, relance WhatsApp</span></div>
+    <div><b>23 déc.</b><span>Post des gagnants, remerciements</span></div>
+  </div>
+</div>
+<div class="wrap" style="padding-bottom:70px" id="pieces"></div>
+<script src="assets/app.js"></script>
+<script>
+cadre('kit.html');
+const PIECES=[
+ {t:'Post d\'annonce',f:'Carré 1080 × 1080',c:'Instagram, Facebook · 7 décembre',img:'img/kit/post-annonce.png',leg:`🎄 JEU-CONCOURS · Ma maison en fête
+
+Votre salon brille déjà ? Votre balcon est prêt pour le 31 ? Montrez-nous votre déco de fête et gagnez jusqu'à 300 000 FCFA en bon d'achat Mr.Bricolage !
+
+1️⃣ Décorez votre salon, balcon, jardin ou table
+2️⃣ Prenez une belle photo
+3️⃣ Envoyez-la sur le site (lien en bio) ou publiez-la avec #MaMaisonEnFeteCI en nous identifiant
+
+🏆 3 bons d'achat + 10 rubans lumineux à gagner
+❤️ Le public vote pour son préféré
+📅 Jusqu'au dimanche 20 décembre, 23 h 59
+
+Jeu gratuit sans obligation d'achat. Règlement complet sur le site.
+#MaMaisonEnFeteCI #MrBricolageCI #Abidjan #DecoNoel`},
+ {t:'Story d\'annonce',f:'Vertical 1080 × 1920',c:'Instagram, Facebook · 7 décembre',img:'img/kit/story-annonce.png',v:1,leg:`À ajouter dans l'application : autocollant « Lien » vers le site du jeu, autocollant « Compte à rebours » réglé sur le 20 décembre 23 h 59, mention de la page.`},
+ {t:'Vidéo motion design 15 s',f:'Vertical 9:16 · 15 secondes · musique originale',c:'Reels, TikTok, statut WhatsApp · 7 décembre',video:'video/261210_MrBricolage_ma-maison-en-fete_15s_9x16.mp4',v:1,leg:`On décore, on photographie, on gagne 🎄
+Jusqu'à 300 000 FCFA en bon d'achat Mr.Bricolage. Participez et votez jusqu'au 20 décembre : lien en bio.
+#MaMaisonEnFeteCI #MrBricolageCI #Abidjan`},
+ {t:'Rappel J-3',f:'Vertical 1080 × 1920',c:'Stories · jeudi 17 décembre',img:'img/kit/story-rappel-j3.png',v:1,leg:`⏳ J-3 ! Il ne reste que trois jours pour envoyer votre déco et faire voter vos proches. Clôture dimanche 20 décembre à 23 h 59. Lien en bio. #MaMaisonEnFeteCI`},
+ {t:'Annonce des gagnants',f:'Carré 1080 × 1080 · modèle à compléter',c:'Instagram, Facebook · mercredi 23 décembre',img:'img/kit/post-gagnants.png',leg:`🏆 Et les gagnants de « Ma maison en fête » sont…
+
+🥇 Grand prix du jury : [prénom], [commune]
+❤️ Prix du public : [prénom], [commune], avec [nombre] votes
+💡 Prix petit budget : [prénom], [commune]
+
+Bravo aussi aux 10 gagnants des rubans lumineux, contactés par téléphone. Merci à vous tous pour [nombre] maisons en fête : vous avez illuminé Abidjan ✨
+Retrait des lots au magasin Riviera 3 avant le 31 décembre.
+#MaMaisonEnFeteCI #MrBricolageCI`}
+];
+document.getElementById('pieces').innerHTML=PIECES.map((p,i)=>`<div class="piece reveal vu">
+ <div class="vis ${p.v?'v':''}">${p.video?`<video src="${p.video}" controls playsinline loop muted autoplay poster="img/kit/story-annonce.png"></video>`:`<img src="${p.img}" alt="${p.t}">`}</div>
+ <div><span class="sur">Pièce ${i+1} / 6</span><h2>${p.t}</h2><div class="meta"><span>${p.f}</span><span>${p.c}</span></div>
+ <div class="leg" id="l${i}">${p.leg}</div>
+ <div class="bts"><button class="btn btn-r" onclick="copier(${i})">Copier le texte</button><a class="btn btn-o" style="color:var(--encre)" href="${p.video||p.img}" download>Télécharger ${p.video?'la vidéo':'le visuel'}</a></div></div></div>`).join('')+`
+<div class="piece"><div class="wa-fond"><div class="wa" id="wa"></div><div style="text-align:right;font-size:11px;color:#667781;margin-top:4px">10:42 ✓✓</div></div>
+<div><span class="sur">Pièce 6 / 6</span><h2>Message WhatsApp de partage</h2><div class="meta"><span>Texte + lien</span><span>Statut, groupes, listes de diffusion de l'enseigne</span></div>
+<p style="color:var(--gris)">À envoyer uniquement aux clients qui ont accepté de recevoir des messages de l'enseigne. Le bouton ouvre WhatsApp avec le message prérempli : rien ne part sans validation.</p>
+<div class="bts"><button class="btn btn-r" onclick="navigator.clipboard.writeText(MSG_WA).then(()=>toast('Message copié'))">Copier le message</button><a class="btn btn-wa" href="#" onclick="partagerWhatsApp(MSG_WA);return false">${ICO.whatsapp}Ouvrir dans WhatsApp</a></div></div></div>`;
+document.getElementById('wa').textContent=MSG_WA;
+function copier(i){navigator.clipboard.writeText(PIECES[i].leg).then(()=>toast('Texte copié')).catch(()=>toast('Sélectionnez le texte pour le copier'));}
+</script>
+</body></html>

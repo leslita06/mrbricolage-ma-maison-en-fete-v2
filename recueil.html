@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tous les livrables · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tete{background:var(--encre);color:#fff;padding:48px 0 56px}
+.tete h1{font-size:clamp(38px,6vw,68px);margin:12px 0 10px}
+.tete p{color:#CBB9B2;max-width:620px;font-size:17px}
+.chif{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.chif b{display:block;font:800 40px var(--t);color:var(--or)}
+.chif small{color:#CBB9B2;font-size:13px}
+.liste{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:1000px){.liste{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.liste{grid-template-columns:1fr}}
+.it{background:#fff;border:1px solid var(--ligne);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.it .vg{aspect-ratio:16/10;background:var(--sable);overflow:hidden;position:relative}
+.it .vg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.it .no{position:absolute;top:12px;left:12px;background:var(--rouge);color:#fff;font:800 13px var(--b);width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.it .c{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.it h3{font-size:22px}
+.it p{font-size:14px;color:var(--gris);flex:1}
+.it .btn{margin-top:10px;padding:11px 18px;font-size:14px;align-self:flex-start}
+.valider{background:#fff;border:1px solid var(--ligne);border-radius:22px;padding:24px;margin:30px 0 70px}
+.valider h2{font-size:28px;margin-bottom:12px}
+.valider li{margin:8px 0 8px 20px;color:var(--encre)}
+</style>
+</head><body>
+<div class="tete"><div class="wrap">
+  <span class="tag">Espace enseigne · démonstration</span>
+  <h1>Ma maison en fête : la campagne complète</h1>
+  <p>Le site du jeu, la participation, la galerie avec vote, le mini-jeu, le règlement, le kit réseaux sociaux, la vidéo et le tableau de suivi, réunis ici. Rien n'est publié.</p>
+  <div class="chif"><div><b>8</b><small>pages du site</small></div><div><b>6</b><small>pièces du kit</small></div><div><b>15 s</b><small>vidéo verticale</small></div><div><b>3</b><small>catégories</small></div></div>
+</div></div>
+<div class="wrap">
+  <div class="liste" id="liste"></div>
+  <div class="valider">
+    <h2>À valider avec l'enseigne avant le lancement</h2>
+    <ul>
+      <li>Montants des trois bons d'achat (300 000, 150 000 et 75 000 FCFA) et les 10 rubans lumineux.</li>
+      <li>Plafond de la catégorie « Petit budget » (moins de 25 000 FCFA).</li>
+      <li>Règlement : raison sociale, RCCM, adresse du siège, huissier ou non, composition du jury, relecture juridique.</li>
+      <li>Responsable des données personnelles, déclaration ou autorisation auprès de l'ARTCI, durée de conservation.</li>
+      <li>Comptes officiels Instagram, Facebook et TikTok, et le numéro WhatsApp de l'enseigne.</li>
+      <li>Prix des produits du quiz, relevés sur mr-bricolage.ci le 10 décembre 2026, à reconfirmer le jour du lancement.</li>
+    </ul>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+cadre('recueil.html');
+const L=[
+ ['index.html','img/kit/post-annonce.png','Page d\'accueil','Compte à rebours, trois étapes, catégories, lots, classement en direct, foire aux questions.'],
+ ['participer.html','img/ex/e03.jpg','Participation','Formulaire photo, prénom, commune, téléphone, consentement données personnelles.'],
+ ['merci.html','img/ex/e05.jpg','Page de confirmation','Ce qui se passe ensuite, et un bouton pour faire voter ses proches sur WhatsApp.'],
+ ['galerie.html','img/ex/e07.jpg','Galerie et votes','Une voix par personne, filtres par catégorie, classement du Prix du public en direct.'],
+ ['quiz.html','img/prod/ruban.jpg','Trouve ta déco','Quiz en quatre questions qui propose de vrais produits du magasin, avec leurs prix.'],
+ ['reglement.html','img/ex/e10.jpg','Règlement complet','Organisateur, durée, conditions, jury, lots, données personnelles.'],
+ ['kit.html','img/kit/story-annonce.png','Kit de campagne','Post d\'annonce, story, rappel J-3, gagnants, message WhatsApp, vidéo 15 s.'],
+ ['video/261210_MrBricolage_ma-maison-en-fete_15s_9x16.mp4','img/kit/story-rappel-j3.png','Vidéo motion design 15 s','Format vertical pour Reels, TikTok et statut WhatsApp, avec musique.'],
+ ['suivi.html','img/ex/e09.jpg','Tableau de suivi','Participations, votes, partages et communes, avec filtres et export.']
+];
+document.getElementById('liste').innerHTML=L.map(([u,i,t,d],n)=>`<div class="it"><div class="vg"><img src="${i}" alt="" loading="lazy"><span class="no">${n+1}</span></div><div class="c"><h3>${t}</h3><p>${d}</p><a class="btn btn-r" href="${u}">Ouvrir</a></div></div>`).join('');
+</script>
+</body></html>
