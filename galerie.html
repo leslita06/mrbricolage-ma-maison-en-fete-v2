@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Galerie et votes · Ma maison en fête · Mr.Bricolage Côte d'Ivoire</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F00808">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tete{padding:44px 0 10px}
+.tete h1{font-size:clamp(40px,7vw,72px);margin:10px 0}
+.barre{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:20px 0 22px}
+.filtres{display:flex;gap:8px;flex-wrap:wrap}
+.filtres button{font:700 14px var(--b);padding:10px 16px;border-radius:999px;border:1.5px solid var(--ligne);background:#fff;cursor:pointer;color:var(--encre)}
+.filtres button.on{background:var(--encre);color:#fff;border-color:var(--encre)}
+.tri{font:600 14px var(--b);padding:10px 14px;border-radius:999px;border:1.5px solid var(--ligne);background:#fff}
+.mise{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+@media(max-width:960px){.mise{grid-template-columns:1fr}}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1100px){.grille{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grille{grid-template-columns:1fr}}
+.photo{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--ligne);display:flex;flex-direction:column;scroll-margin-top:90px}
+.photo .img{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:zoom-in}
+.photo .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.photo:hover .img img{transform:scale(1.04)}
+.photo .ex{position:absolute;top:12px;left:12px;background:rgba(28,19,20,.75);color:#fff;font:700 11px var(--b);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.photo .cat{position:absolute;top:12px;right:12px;background:#fff;color:var(--rouge-f);font:700 12px var(--b);padding:5px 10px;border-radius:999px}
+.photo .rang{position:absolute;bottom:12px;left:12px;background:var(--or);color:#3B2200;font:800 14px var(--b);padding:6px 11px;border-radius:999px}
+.photo .corps{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.photo .qui{font:700 16px var(--b)}.photo .qui small{font-weight:500;color:var(--gris)}
+.photo .txt{font-size:14px;color:var(--gris);flex:1}
+.actions-v{display:flex;gap:8px;align-items:center}
+.vote{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px var(--b);padding:12px;border-radius:999px;border:2px solid var(--rouge);background:#fff;color:var(--rouge);cursor:pointer;transition:all .15s}
+.vote:hover{background:#FFF0EA}
+.vote.fait{background:var(--rouge);color:#fff}
+.vote[disabled]{opacity:.45;cursor:not-allowed}
+.vote .coeur{display:inline-block;transition:transform .3s}
+.vote.boum .coeur{animation:boum .5s}
+@keyframes boum{40%{transform:scale(1.7)}}
+.n{font:800 20px var(--t);min-width:42px;text-align:right}
+.pw{width:46px;height:46px;border-radius:50%;border:0;background:#E8F9EE;display:grid;place-items:center;cursor:pointer}
+.pw svg{width:22px;height:22px;fill:#25D366}
+aside.classement{position:sticky;top:84px;background:#fff;border:1px solid var(--ligne);border-radius:24px;padding:22px}
+aside h2{font-size:26px;margin:6px 0 14px}
+.cl{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--ligne);text-decoration:none}
+.cl:last-child{border:0}
+.cl .r{width:26px;font:800 20px var(--t);color:var(--rouge);text-align:center}
+.cl img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.cl .bar{height:6px;border-radius:9px;background:var(--sable);margin-top:5px;overflow:hidden}
+.cl .bar i{display:block;height:100%;background:var(--rouge);border-radius:9px;transition:width .6s}
+.cl .v{margin-left:auto;font:800 16px var(--b)}
+.monvote{background:var(--creme);border-radius:16px;padding:14px;font-size:14px;margin-top:14px}
+.zoom{position:fixed;inset:0;background:rgba(15,8,9,.92);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.zoom.on{display:flex}
+.zoom img{max-height:86vh;border-radius:14px}
+.zoom button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;font-size:24px;cursor:pointer}
+</style>
+</head><body>
+<div class="wrap tete">
+  <p class="direct"><i></i> Votes en direct</p>
+  <h1>La galerie des maisons en fête</h1>
+  <p class="lead">Une voix par personne. Choisissez votre déco préférée : la plus votée le 20 décembre à 23 h 59 gagne le <b>Prix du public (150 000 FCFA en bon d'achat)</b>.</p>
+  <span class="alerte" style="margin-top:12px">Photos et votes de départ d'exemple pour la démonstration : aucune n'est une vraie participation</span>
+</div>
+<div class="wrap" style="padding-bottom:70px">
+  <div class="barre">
+    <div class="filtres" id="filtres">
+      <button data-c="tout" class="on">Tout</button><button data-c="salon">🛋️ Salon</button><button data-c="balcon">🌿 Balcon ou jardin</button><button data-c="budget">💡 Petit budget</button>
+    </div>
+    <select class="tri" id="tri" aria-label="Trier"><option value="votes">Les plus votées</option><option value="recent">Les plus récentes</option></select>
+  </div>
+  <div class="mise">
+    <div class="grille" id="grille"></div>
+    <aside class="classement">
+      <p class="direct"><i></i> Classement du Prix du public</p>
+      <h2>Top 5</h2>
+      <div id="top"></div>
+      <div class="monvote" id="monvote">Vous n'avez pas encore voté.</div>
+      <a class="btn btn-r" style="width:100%;margin-top:14px" href="participer.html">Je participe aussi</a>
+      <p style="font-size:12px;color:var(--gris);margin-top:12px">Total : <b id="total">…</b> votes · mis à jour toutes les 20 secondes.</p>
+    </aside>
+  </div>
+</div>
+<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img id="zimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><button aria-label="Fermer">×</button></div>
+
+<script src="assets/app.js"></script>
+<script>
+cadre('galerie.html');
+let VOTES={}, filtre='tout', tri='votes';
+const CLE='mmef-vote-2026';
+let mon=localStorage.getItem(CLE);
+const h=location.hash.slice(1); if(['salon','balcon','budget'].includes(h)) filtre=h;
+document.querySelectorAll('#filtres button').forEach(b=>{b.classList.toggle('on',b.dataset.c===filtre);b.onclick=()=>{filtre=b.dataset.c;document.querySelectorAll('#filtres button').forEach(x=>x.classList.toggle('on',x===b));rendu();};});
+document.getElementById('tri').onchange=e=>{tri=e.target.value;rendu();};
+function classement(){return EXEMPLES.map(e=>({...e,n:VOTES[e.id]??(e.base||0)})).sort((a,b)=>b.n-a.n||a.id.localeCompare(b.id));}
+function rendu(){
+  const cl=classement(); const rg=Object.fromEntries(cl.map((e,i)=>[e.id,i+1]));
+  let l=cl.filter(e=>filtre==='tout'||e.cat===filtre);
+  if(tri==='recent') l=[...l].sort((a,b)=>b.id.localeCompare(a.id));
+  document.getElementById('grille').innerHTML=l.map(e=>`
+  <article class="photo" id="${e.id}">
+    <div class="img" onclick="zoomer('${e.id}')"><img src="img/ex/${e.id}.jpg" alt="Décoration de ${e.prenom}, exemple" loading="lazy"><span class="ex">Exemple</span><span class="cat">${MMEF.cats[e.cat]}</span>${rg[e.id]<=3&&e.n>0?`<span class="rang">${['🥇','🥈','🥉'][rg[e.id]-1]} ${rg[e.id]}${rg[e.id]===1?'re':'e'} place</span>`:''}</div>
+    <div class="corps">
+      <div class="qui">${e.prenom} <small>· ${e.commune}</small></div>
+      <div class="txt">${e.txt}</div>
+      <div class="actions-v">
+        <button class="vote ${mon===e.id?'fait':''}" ${mon&&mon!==e.id?'disabled':''} onclick="voter('${e.id}',this)"><span class="coeur">${mon===e.id?'❤️':'🤍'}</span>${mon===e.id?'Mon vote':'Voter'}</button>
+        <span class="n">${e.n}</span>
+        <button class="pw" aria-label="Partager sur WhatsApp" onclick="partager('${e.id}')">${ICO.whatsapp}</button>
+      </div>
+    </div>
+  </article>`).join('');
+  const max=Math.max(1,...cl.map(e=>e.n));
+  document.getElementById('top').innerHTML=cl.slice(0,5).map((e,i)=>`<a class="cl" href="#${e.id}"><span class="r">${i+1}</span><img src="img/ex/${e.id}.jpg" alt=""><div style="flex:1;min-width:0"><b>${e.prenom}</b> <small style="color:var(--gris)">${e.commune}</small><div class="bar"><i style="width:${e.n/max*100}%"></i></div></div><span class="v">${e.n}</span></a>`).join('');
+  document.getElementById('total').textContent=cl.reduce((s,e)=>s+e.n,0);
+  const m=EXEMPLES.find(e=>e.id===mon);
+  document.getElementById('monvote').innerHTML=m?`✅ Vous avez voté pour <b>${m.prenom}</b> (${m.commune}). Une seule voix par personne : merci !`:'Vous n\'avez pas encore voté. Une seule voix par personne.';
+}
+async function charger(){
+  const v=await Compteur.plusieurs(EXEMPLES.map(e=>'v-'+e.id));
+  if(Object.values(v).some(x=>x===null)&&!Object.keys(VOTES).length) toast('Le compteur de votes répond lentement, réessayez dans un instant.');
+  EXEMPLES.forEach(e=>{ if(v['v-'+e.id]!==null) VOTES[e.id]=(e.base||0)+v['v-'+e.id]; });
+  rendu();
+}
+async function voter(id,b){
+  if(mon) return toast('Vous avez déjà voté. Une seule voix par personne.');
+  mon=id; localStorage.setItem(CLE,id); VOTES[id]=(VOTES[id]??(EXEMPLES.find(x=>x.id===id).base||0))+1;
+  b.classList.add('boum'); rendu();
+  const n=await Compteur.plus('v-'+id); Compteur.plus('votes-total');
+  if(n!==null&&n!==undefined) VOTES[id]=(EXEMPLES.find(x=>x.id===id).base||0)+n;
+  rendu(); toast('Merci ! Votre vote est compté ❤️');
+}
+function partager(id){const e=EXEMPLES.find(x=>x.id===id);partagerWhatsApp(`❤️ Vote pour la déco de ${e.prenom} (${e.commune}) au jeu « Ma maison en fête » de Mr.Bricolage Côte d'Ivoire !
+👉 ${MMEF.site}galerie.html#${id}
+Toi aussi, envoie ta déco : 525 000 FCFA de bons d'achat à gagner. ${MMEF.hashtag}`,'partage-whatsapp');}
+function zoomer(id){document.getElementById('zimg').src='img/ex/'+id+'.jpg';document.getElementById('zoom').classList.add('on');}
+rendu(); charger(); setInterval(charger,20000);
+if(h&&/^e\d+$/.test(h)) setTimeout(()=>document.getElementById(h)?.scrollIntoView({behavior:'smooth'}),600);
+</script>
+</body></html>
